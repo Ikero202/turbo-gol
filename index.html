@@ -3246,7 +3246,8 @@ function tg_land(c){c.zt=.22;c.sc=0;c.mr=0;c.cs=0;c.tu=0;if(c.vy>250||Math.abs(c
 function tg_shot(c,nx,ny){const B=G.ball,a=c.fa===undefined?c.a:c.fa,f=nx*Math.cos(a)+ny*Math.sin(a),inv=c.at>.05&&Math.cos(a)*c.face<-.3;
   let p=215,cap=860,n='',col='';
   /* flicks: el balón va encima del coche y la voltereta lo lanza. La fuerza depende de la velocidad del coche y de cuándo le pegas durante el giro */
-  if(c.roofT>0&&!c.bot&&c.flip>0){const fx=c.fx===undefined?c.face:c.fx,fy=c.fy||0,fwx=Math.cos(c.a),fwy=Math.sin(c.a),hor=Math.sign(fwx)||c.face,ph=Math.max(0,Math.min(1,(.5-c.flip)/.5)),q=Math.sin(Math.PI*Math.min(1,ph*1.4+.15)),vc=Math.abs(c.vx);
+  const fa0=c.fa===undefined?c.a:c.fa,onRoof=(nx*Math.sin(fa0)*c.face-ny*Math.cos(fa0)*c.face)>.45&&(c.roofT||0)>.35;
+  if(onRoof&&!c.bot&&c.flip>0){const fx=c.fx===undefined?c.face:c.fx,fy=c.fy||0,fwx=Math.cos(c.a),fwy=Math.sin(c.a),hor=Math.sign(fwx)||c.face,ph=Math.max(0,Math.min(1,(.5-c.flip)/.5)),q=Math.sin(Math.PI*Math.min(1,ph*1.4+.15)),vc=Math.abs(c.vx);
     let lx,ly,v,nn,cc;
     if(c.fd<0&&c.fpu){lx=hor*.5;ly=-.87;v=360+vc*.45+200*q;nn='MUSTY FLICK';cc='#ff4fd8'}
     else if(Math.sign(fx)&&Math.sign(fx)!==hor&&Math.abs(fx)>.4){lx=Math.sign(fx)*.72;ly=-.69;v=340+vc*.3+220*q;nn='FLICK 180';cc='#ff8a1a'}
