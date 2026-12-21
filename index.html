@@ -3285,7 +3285,7 @@ function tg_ballCar(c,dt){const B=G.ball,z=c.sz||1,ca=Math.cos(c.a),sa=Math.sin(
   /* un toque normal no puede lanzar el balón más rápido que el coche (los tiros especiales y los pinch sí) */
   if(soft){B.vx+=(c.vx-B.vx)*.07;B.vy+=(c.vy-B.vy)*.04}
   c.sw=1-Math.min(1,Math.abs(qx)/hl);if(uy<-.5&&own)c.roofT=.8,c.roofF=c.face;if(c.flip>0&&!c.sd&&belly&&own&&uy>.75){c.sd=1;c.flip=0;tg_purple(c)}else if(c.flip>0&&!c.sd){c.sw2=1-Math.min(1,Math.abs(qy-(u+v)/2)/((v-u)/2+.01));tg_shot(c,kx,ky)}else if(own&&air&&c.av>5&&B.cd<=0&&!(c.flip>0)){B.vx+=nx*120;B.vy+=ny*120}
-  if(belly&&own&&!c.ground&&rel<-160&&!(c.flip>0)){const k2=Math.min(380,-rel*.45);B.vx+=nx*k2;B.vy+=ny*k2;if(!(B.pt>0&&B.cap>950)){B.pt=.5;B.cap=1000}}
+  /* golpe con la parte de abajo sin saltar: toque normal (el tiro morado solo sale con salto) */
   tg_touch1(c,nx,ny,rel);
   if(c.ground&&rel<-120){B.vy-=70;if(own)B.vx+=Math.cos(c.a)*Math.min(160,-rel*.15)}
   {const pw=Math.min(1,Math.max(0,(-rel-250)/600));if(pw>0){const ad=pw*(c.boost?250:170);B.vx+=kx*ad;B.vy+=ky*ad;if(!(B.pt>0&&B.cap>900)){B.pt=.45;B.cap=900}}}
