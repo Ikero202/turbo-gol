@@ -3245,8 +3245,16 @@ function tg_land(c){c.zt=.22;c.sc=0;c.mr=0;c.cs=0;c.tu=0;if(c.vy>250||Math.abs(c
 /* color del tiro según la parte del coche que golpea */
 function tg_shot(c,nx,ny){const B=G.ball,a=c.fa===undefined?c.a:c.fa,f=nx*Math.cos(a)+ny*Math.sin(a),inv=c.at>.05&&Math.cos(a)*c.face<-.3;
   let p=215,cap=860,n='',col='';
-  if(c.roofT>0&&c.fd>0&&c.fpu&&!c.bot){p=640;cap=1300;n='¡MUSTY FLICK!';col='#ff4fd8';c.roofT=0}
-  else if(c.roofT>0&&c.fd<0&&f>.1&&c.roofF!==c.face&&!c.bot){p=600;cap=1280;n='¡FLICK 180!';col='#ff8a1a';c.roofT=0}
+  /* flicks: el balón va encima del coche y la voltereta lo lanza. La fuerza depende de la velocidad del coche y de cuándo le pegas durante el giro */
+  if(c.roofT>0&&!c.bot&&c.flip>0){const fx=c.fx===undefined?c.face:c.fx,fy=c.fy||0,fwx=Math.cos(c.a),fwy=Math.sin(c.a),hor=Math.sign(fwx)||c.face,ph=Math.max(0,Math.min(1,(.5-c.flip)/.5)),q=Math.sin(Math.PI*Math.min(1,ph*1.4+.15)),vc=Math.abs(c.vx);
+    let lx,ly,v,nn,cc;
+    if(c.fd<0&&c.fpu){lx=hor*.5;ly=-.87;v=360+vc*.45+200*q;nn='MUSTY FLICK';cc='#ff4fd8'}
+    else if(Math.sign(fx)&&Math.sign(fx)!==hor&&Math.abs(fx)>.4){lx=Math.sign(fx)*.72;ly=-.69;v=340+vc*.3+220*q;nn='FLICK 180';cc='#ff8a1a'}
+    else{const sx=Math.abs(fx)>.3?Math.sign(fx):hor;lx=sx*(.78+.12*q);ly=-(.62-.2*q)+Math.max(0,fy)*.25;v=380+vc*.55+240*q;nn='FLICK';cc='#ffd84a'}
+    const l=Math.hypot(lx,ly)||1;lx/=l;ly/=l;v=Math.min(v,c.fd<0?900:980);
+    B.vx=lx*v+c.vx*.2;B.vy=ly*v+Math.min(0,c.vy)*.25;B.w=0;c.vx-=lx*70;c.roofT=0;c.sd=1;
+    G.spk=(G.spk|0)+1;B.pt=.8;B.cap=1050;tg_flash(cc);tg_mech(c,nn,cc);beep(520,.14);return}
+  if(false){}
   else if(f<-.2){const q=c.sw2===undefined?1:c.sw2;p=300+130*q;cap=980+170*q;n=q>.7?'TIRO DORADO PERFECTO':'TIRO DORADO';col='#ffc400';c.vx-=nx*140}
   else if(inv&&!c.bot){p=420;cap=1100;n='TIRO BLANCO';col='#ffffff'}
   else if(f>.15&&c.flip>.04){p=560;cap=1250;n='¡TIRO CRÍTICO!';col='#ff2d2d'}
